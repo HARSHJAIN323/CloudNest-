@@ -10,29 +10,28 @@ const dashboardRoutes = require('./src/routes/dashboardRoutes');
 
 const app = express();
 
-// ✅ CORS FIX (VERY IMPORTANT)
+// ✅ FIXED CORS
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: [
+    "http://localhost:3000",
+    "https://cloud-nest-jhz6qu11w-harshjain323s-projects.vercel.app"
+  ],
   credentials: true
 }));
 
 // Middlewares
 app.use(express.json());
 
-// ✅ Mount all routes
+// Routes
 app.use('/auth', authRoutes);
 app.use('/folders', folderRoutes);
 app.use('/files', fileRoutes);
 app.use('/dashboard', dashboardRoutes);
 
-// Health check route
+// Health route
 app.get('/', (req, res) => {
   res.send('API is running...');
 });
 
-// Start server
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// ✅ IMPORTANT FOR VERCEL
+module.exports = app;
